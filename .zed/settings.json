@@ -1,0 +1,36 @@
+// claude_demo - project settings for Zed
+{
+  // clangd: use the compile database that west/CMake writes to build/,
+  // and allow it to ask the Zephyr cross-compiler for its system headers.
+  "lsp": {
+    "clangd": {
+      "binary": {
+        "arguments": [
+          "--compile-commands-dir=build",
+          "--query-driver=**/arm-zephyr-eabi-gcc",
+          "--background-index",
+          "--header-insertion=never",
+          "--clang-tidy=false"
+        ]
+      }
+    }
+  },
+
+  // Zephyr coding style: tabs, 8 wide, 100 columns
+  "languages": {
+    "C": {
+      "hard_tabs": true,
+      "tab_size": 8,
+      "preferred_line_length": 100,
+      "format_on_save": "off"
+    }
+  },
+
+  // Keep build output out of project search and the file finder
+  "file_scan_exclusions": [
+    "**/.git",
+    "**/.DS_Store",
+    "build",
+    ".cache"
+  ]
+}

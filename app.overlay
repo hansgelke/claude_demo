@@ -1,0 +1,31 @@
+/*
+ * claude_demo - devicetree overlay (app.overlay) for the Raspberry Pi Pico 2 (RP2350)
+ *
+ * The debug probe's UART is wired to GPIO0 (TX) and GPIO1 (RX).
+ * The board already uses these pins for UART0; this overlay states it
+ * explicitly so the wiring is documented in the project and survives
+ * any future change of the board defaults.
+ */
+
+/ {
+	chosen {
+		zephyr,console = &uart0;
+		zephyr,shell-uart = &uart0;
+	};
+};
+
+&uart0_default {
+	group1 {
+		pinmux = <UART0_TX_P0>;   /* GPIO0 -> probe RX */
+	};
+
+	group2 {
+		pinmux = <UART0_RX_P1>;   /* GPIO1 <- probe TX */
+		input-enable;
+	};
+};
+
+&uart0 {
+	current-speed = <115200>;
+	status = "okay";
+};

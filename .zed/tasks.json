@@ -1,0 +1,53 @@
+// claude_demo - Zed tasks
+// Run with: Command Palette (Cmd+Shift+P) -> "task: spawn"
+// All tasks activate the Python venv of the Zephyr workspace (CLAUDE_DEMO/.venv)
+// and run from the project root, so west finds the workspace one folder up.
+[
+  {
+    "label": "west: build",
+    "command": "source ../.venv/bin/activate && west build -d build .",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "west: pristine build",
+    "command": "source ../.venv/bin/activate && west build -p always -d build .",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "west: flash (debug probe, probe-rs)",
+    "command": "source ../.venv/bin/activate && west flash -d build -r probe-rs",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "west: flash (BOOTSEL / UF2)",
+    "command": "source ../.venv/bin/activate && west flash -d build -r uf2",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "serial monitor (debug probe UART, 115200)",
+    "command": "tio -b 115200 $(ls /dev/ttyACM* /dev/cu.usbmodem* 2>/dev/null | head -n 1)",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": true,
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "west: menuconfig",
+    "command": "source ../.venv/bin/activate && west build -d build -t menuconfig",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": true,
+    "reveal": "always"
+  }
+]

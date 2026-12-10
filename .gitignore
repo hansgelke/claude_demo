@@ -1,0 +1,12 @@
+# Zephyr / CMake build output
+build/
+build-*/
+
+# clangd index
+.cache/
+
+# macOS
+.DS_Store
+
+# Editors (the shared .zed/ project settings ARE committed)
+*.swp

@@ -1,0 +1,19 @@
+# clangd configuration for Zephyr builds.
+# The compile commands come from GCC (arm-zephyr-eabi-gcc); clangd does not
+# understand a few GCC-only flags, so they are removed here.
+CompileFlags:
+  CompilationDatabase: build
+  Remove:
+    - -fno-reorder-functions
+    - -fno-defer-pop
+    - -fno-printf-return-value
+    - -fno-freestanding
+    - -mfp16-format=*
+    - -specs=*
+    - --specs=*
+    - --param=*
+    - -fdiagnostics-color=*
+
+Diagnostics:
+  Suppress:
+    - drv_unknown_argument
