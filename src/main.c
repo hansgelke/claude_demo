@@ -61,8 +61,7 @@ static void blinking_led(void *p1, void *p2, void *p3)
 	while (true) {
 		gpio_pin_toggle_dt(&user_led);
 		led_on = !led_on;
-		LOG_DBG("LED %s", led_on ? "on" : "off");
-
+		LOG_INF("%s", led_on ? "led_on" : "led_off");
 		k_msleep(BLINKING_LED_PERIOD_MS);
 	}
 }
